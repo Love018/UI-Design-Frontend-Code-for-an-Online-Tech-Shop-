@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Responsive Website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>
+tailwind.config = {
+theme: {
+extend: {
+colors: {
+primary: '#4F46E5',
+secondary: '#10B981'
+},
+borderRadius: {
+'none': '0px',
+'sm': '4px',
+DEFAULT: '8px',
+'md': '12px',
+'lg': '16px',
+'xl': '20px',
+'2xl': '24px',
+'3xl': '32px',
+'full': '9999px',
+'button': '8px'
+}
+}
+}
+}
+</script>
+<style>
+:where([class^="ri-"])::before { content: "\f3c2"; }
+body { width: 375px; margin: 0 auto; }
+@media (min-width: 768px) {
+body { width: 100%; max-width: 1200px; }
+}
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+.hover-float:hover {
+  animation: float 2s ease-in-out infinite;
+}
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.scale-hover {
+  transition: transform 0.3s ease;
+}
+.scale-hover:hover {
+  transform: scale(1.05);
+}
+.logo-shine {
+  position: relative;
+  overflow: hidden;
+}
+.logo-shine::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    to right,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,0.3) 50%,
+    rgba(255,255,255,0) 100%
+  );
+  transform: rotate(45deg);
+  animation: shine 3s infinite;
+}
+@keyframes shine {
+  0% { transform: translateX(-100%) rotate(45deg); }
+  100% { transform: translateX(100%) rotate(45deg); }
+}
+</style>
+</head>
+<body class="bg-gray-50">
+<header class="fixed top-0 w-full bg-white shadow-sm z-50">
+<div class="flex items-center justify-between px-4 py-3">
+<div class="flex items-center">
+<button class="w-8 h-8 flex items-center justify-center md:hidden">
+<i class="ri-menu-line text-xl"></i>
+</button>
+<div class="flex items-center logo-shine">
+<span class="font-['Pacifico'] text-xl text-primary hover-float">logo</span>
+<span class="text-xs text-gray-500 ml-1">tech</span>
+</div>
+</div>
+<nav class="hidden md:flex space-x-6">
+<a href="#" class="text-gray-700 hover:text-primary">Home</a>
+<a href="#" class="text-gray-700 hover:text-primary">Products</a>
+<a href="#" class="text-gray-700 hover:text-primary">Services</a>
+<a href="#" class="text-gray-700 hover:text-primary">About</a>
+<a href="#" class="text-gray-700 hover:text-primary">Contact</a>
+</nav>
+<div class="flex items-center space-x-4">
+<button class="w-8 h-8 flex items-center justify-center">
+<i class="ri-search-line text-xl"></i>
+</button>
+<button class="w-8 h-8 flex items-center justify-center">
+<i class="ri-user-line text-xl"></i>
+</button>
+</div>
+</div>
+</header>
+<main class="mt-16 mb-20 px-4">
+<section class="mb-8">
+<div class="relative h-48 rounded-lg overflow-hidden mb-6 animate__animated animate__fadeIn">
+<img src="https://readdy.ai/api/search-image?query=modern%20minimalist%20office%20workspace%20with%20laptop%2C%20natural%20lighting%2C%20clean%20desk%20setup%2C%20professional%20environment&width=800&height=400&seq=1&orientation=landscape"
+class="w-full h-full object-cover" alt="Hero">
+<div class="absolute inset-0 bg-gradient-to-r from-primary/60 to-transparent flex items-center px-6">
+<div class="text-white">
+<h2 class="text-2xl font-semibold mb-2">Welcome to Our Platform</h2>
+<p class="text-sm">Discover amazing products and services</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-4 gap-4 mb-8">
+<div class="text-center scale-hover">
+<div class="w-16 h-16 mx-auto mb-2 rounded-full overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=icon%2C%203D%20cartoon%2C%20computer%20laptop%2C%20the%20icon%20should%20take%20up%2070%25%20of%20the%20frame%2C%20vibrant%20colors%2C%20minimalist%20design%2C%20centered%20composition%2C%20isolated%20on%20white%20background&width=100&height=100&seq=2&orientation=squarish"
+class="w-full h-full object-cover" alt="Laptops">
+</div>
+<span class="text-xs">Laptops</span>
+</div>
+<div class="text-center scale-hover">
+<div class="w-16 h-16 mx-auto mb-2 rounded-full overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=icon%2C%203D%20cartoon%2C%20smartphone%20device%2C%20the%20icon%20should%20take%20up%2070%25%20of%20the%20frame%2C%20vibrant%20colors%2C%20minimalist%20design%2C%20centered%20composition%2C%20isolated%20on%20white%20background&width=100&height=100&seq=3&orientation=squarish"
+class="w-full h-full object-cover" alt="Phones">
+</div>
+<span class="text-xs">Phones</span>
+</div>
+<div class="text-center scale-hover">
+<div class="w-16 h-16 mx-auto mb-2 rounded-full overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=icon%2C%203D%20cartoon%2C%20tablet%20device%2C%20the%20icon%20should%20take%20up%2070%25%20of%20the%20frame%2C%20vibrant%20colors%2C%20minimalist%20design%2C%20centered%20composition%2C%20isolated%20on%20white%20background&width=100&height=100&seq=4&orientation=squarish"
+class="w-full h-full object-cover" alt="Tablets">
+</div>
+<span class="text-xs">Tablets</span>
+</div>
+<div class="text-center scale-hover">
+<div class="w-16 h-16 mx-auto mb-2 rounded-full overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=icon%2C%203D%20cartoon%2C%20wireless%20headphones%2C%20the%20icon%20should%20take%20up%2070%25%20of%20the%20frame%2C%20vibrant%20colors%2C%20minimalist%20design%2C%20centered%20composition%2C%20isolated%20on%20white%20background&width=100&height=100&seq=5&orientation=squarish"
+class="w-full h-full object-cover" alt="Accessories">
+</div>
+<span class="text-xs">Accessories</span>
+</div>
+</div>
+<div class="space-y-4">
+<div class="bg-white p-4 rounded-lg shadow-sm scale-hover fade-in">
+<div class="flex items-center space-x-4">
+<img src="https://readdy.ai/api/search-image?query=modern%20sleek%20laptop%20product%20photography%20on%20white%20background%2C%20professional%20lighting%2C%20high%20detail&width=120&height=120&seq=6&orientation=squarish"
+class="w-24 h-24 rounded-lg object-cover" alt="Product">
+<div>
+<h3 class="font-medium">MacBook Pro 16"</h3>
+<p class="text-sm text-gray-500">M2 Max, 32GB RAM</p>
+<p class="text-primary font-medium mt-1">$2,499</p>
+</div>
+</div>
+</div>
+<div class="bg-white p-4 rounded-lg shadow-sm scale-hover fade-in">
+<div class="flex items-center space-x-4">
+<img src="https://readdy.ai/api/search-image?query=modern%20smartphone%20product%20photography%20on%20white%20background%2C%20professional%20lighting%2C%20high%20detail&width=120&height=120&seq=7&orientation=squarish"
+class="w-24 h-24 rounded-lg object-cover" alt="Product">
+<div>
+<h3 class="font-medium">iPhone 15 Pro</h3>
+<p class="text-sm text-gray-500">256GB, Titanium</p>
+<p class="text-primary font-medium mt-1">$1,199</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<nav class="fixed bottom-0 w-full bg-white border-t border-gray-200">
+<div class="grid grid-cols-4 gap-1 px-4 py-2">
+<a href="#" class="flex flex-col items-center text-gray-600">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-home-line"></i>
+</div>
+<span class="text-xs mt-1">Home</span>
+</a>
+<a href="#" class="flex flex-col items-center text-gray-600">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-shopping-bag-line"></i>
+</div>
+<span class="text-xs mt-1">Shop</span>
+</a>
+<a href="#" class="flex flex-col items-center text-gray-600">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-heart-line"></i>
+</div>
+<span class="text-xs mt-1">Wishlist</span>
+</a>
+<a href="#" class="flex flex-col items-center text-gray-600">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-user-line"></i>
+</div>
+<span class="text-xs mt-1">Profile</span>
+</a>
+</div>
+</nav>
+<script id="navigation">
+document.addEventListener('DOMContentLoaded', function() {
+  const menuButton = document.querySelector('.ri-menu-line').parentElement;
+  menuButton.addEventListener('click', function() {
+    alert('Menu clicked');
+  });
+  // Fade in animation for elements
+  const fadeElements = document.querySelectorAll('.fade-in');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  fadeElements.forEach(element => {
+    observer.observe(element);
+  });
+});
+</script>
+</body>
+</html>
